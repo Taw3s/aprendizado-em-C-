@@ -1,5 +1,4 @@
 using System.Security.Cryptography;
-using System.Text;
 
 namespace SistemaBanco.Models;
 
@@ -11,7 +10,8 @@ public class ContaBancaria
     public decimal Saldo { get; private set; }   // todos podem ler, mas só a própria classe altera
 
     // 2. CAMPOS PRIVADOS (dados internos protegidos — ninguém fora da classe acessa)
-    private string _senhaHash;                   // armazena o hash SHA-256 da senha (nunca em texto puro)
+    private readonly byte[] _senhaSalt;          // salt aleatório único por conta
+    private readonly byte[] _senhaHash;          // hash derivado com PBKDF2-SHA256
     private List<Transacao> _extrato = [];       // histórico de todas as movimentações da conta
 
     // 3. CONSTRUTOR (executa automaticamente quando fazemos 'new ContaBancaria(...)')
@@ -22,17 +22,19 @@ public class ContaBancaria
 
         Numero = numero;
         Titular = titular;
-        _senhaHash = GerarHash(senha);
+        _senhaSalt = RandomNumberGenerator.GetBytes(16);
+        _senhaHash = DerivarHash(senha, _senhaSalt);
         Saldo = saldoInicial;
 
         // Já registra a abertura como primeira linha do extrato
         _extrato.Add(new Transacao("Abertura da conta", saldoInicial, "Saldo inicial"));
     }
 
-    // 4. AUTENTICAÇÃO: gera o hash da senha digitada e compara com o hash salvo
+    // 4. AUTENTICAÇÃO: deriva o hash da senha digitada com o mesmo salt e compara em tempo constante
     public bool ValidarSenha(string senha)
     {
-        return _senhaHash == GerarHash(senha);
+        byte[] hashDigitado = DerivarHash(senha, _senhaSalt);
+        return CryptographicOperations.FixedTimeEquals(_senhaHash, hashDigitado);
     }
 
     // 5. DEPÓSITO: valida valor positivo, soma no saldo e registra uma nova Transacao no extrato
@@ -55,15 +57,17 @@ public class ContaBancaria
         return true;
     }
 
-    // 7. TRANSFERÊNCIA: reaproveita Sacar (nesta conta) e Depositar (na conta destino)
+    // 7. TRANSFERÊNCIA: valida valor, destino e saldo, e registra como transferência nos dois extratos
     public bool Transferir(decimal valor, ContaBancaria destino)
     {
-        if (Sacar(valor, $"Para {destino.Titular} #{destino.Numero}"))
-        {
-            destino.Depositar(valor, $"De {Titular} #{Numero}");
-            return true;
-        }
-        return false;
+        if (valor <= 0 || valor > Saldo || destino == this) return false;
+
+        Saldo -= valor;
+        _extrato.Add(new Transacao("Transferência enviada", valor, $"Para {destino.Titular} #{destino.Numero}"));
+
+        destino.Saldo += valor;
+        destino._extrato.Add(new Transacao("Transferência recebida", valor, $"De {Titular} #{Numero}"));
+        return true;
     }
 
     // 8. EXTRATO: percorre cada objeto Transacao da lista e imprime já formatado
@@ -78,10 +82,14 @@ public class ContaBancaria
         Console.WriteLine($"Saldo atual: {Saldo:C}");
     }
 
-    // Gera hash SHA-256 em hexadecimal para não guardar a senha em texto puro
-    private static string GerarHash(string texto)
+    // Deriva o hash da senha com PBKDF2-SHA256 (100 mil iterações) + salt aleatório
+    private static byte[] DerivarHash(string senha, byte[] salt)
     {
-        byte[] bytes = SHA256.HashData(Encoding.UTF8.GetBytes(texto));
-        return Convert.ToHexString(bytes);
+        return Rfc2898DeriveBytes.Pbkdf2(
+            senha,
+            salt,
+            iterations: 100_000,
+            HashAlgorithmName.SHA256,
+            outputLength: 32);
     }
 }

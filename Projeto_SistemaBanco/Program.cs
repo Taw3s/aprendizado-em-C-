@@ -51,7 +51,7 @@ while (true)
             int numero = EntradaHelper.LerInteiro("Número da conta: ");
             string senha = EntradaHelper.LerSenha("Senha: ");
 
-            ContaBancaria? contaLogada = banco.Login(numero, senha); // Confirme se é Login ou login no seu Service
+            ContaBancaria? contaLogada = banco.Login(numero, senha);
             if (contaLogada == null)
             {
                 Console.WriteLine("Conta ou senha inválida!");

@@ -11,7 +11,7 @@ Repositório com meus exercícios, colinhas e projetos práticos aprendendo **C#
 | `05_BoletimMetodos/` | Treino focado em métodos (`string`, `double`, `List<double>`, `void`) e `for` |
 | `06_MiniBancoPOO/` | Aula 6: Introdução a POO (`ContaBancaria` com propriedades, construtor, extrato e transferência) |
 | `07_Linq/` | Aula 7: LINQ & Expressões Lambda (análise de dados em uma base de vendas) |
-| `Projeto_SistemaBanco/` | **Projeto Completo:** Sistema Bancário real com arquitetura em camadas (`Models/`, `Services/`, `Utils/`) |
+| `Projeto_SistemaBanco/` | **Projeto Completo:** Sistema Bancário em console com arquitetura em camadas (`Models/`, `Services/`, `Utils/`) |
 
 ## Como rodar qualquer projeto
 
