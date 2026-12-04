@@ -83,10 +83,11 @@ void MenuDaConta(ContaBancaria conta, BancoService banco)
         Console.WriteLine("1. Depositar");
         Console.WriteLine("2. Sacar");
         Console.WriteLine("3. Verificar Saldo");
-        Console.WriteLine("4. Extrato");
-        Console.WriteLine("5. Sair");
+        Console.WriteLine("4. Transferir");
+        Console.WriteLine("5. Extrato");
+        Console.WriteLine("6. Deslogar");
 
-        int opcao = EntradaHelper.LerInteiro("Escolha uma opção: ", 1, 5);
+        int opcao = EntradaHelper.LerInteiro("Escolha uma opção: ", 1, 6);
 
         switch (opcao)
         {
@@ -106,7 +107,7 @@ void MenuDaConta(ContaBancaria conta, BancoService banco)
                 }
                 else
                 {
-                    Console.WriteLine("Saldo insuficiente!"); // Caso o Sacar não imprima o erro sozinho
+                    Console.WriteLine("Saldo insuficiente!");
                 }
                 break;
 
@@ -115,10 +116,37 @@ void MenuDaConta(ContaBancaria conta, BancoService banco)
                 break;
 
             case 4:
-                conta.ExibirExtrato();
+                Console.WriteLine("=== TRANSFERÊNCIA ===");
+                int numeroDestino = EntradaHelper.LerInteiro("Número da conta destino: ");
+                ContaBancaria? destino = banco.BuscarPorNumero(numeroDestino);
+
+                if (destino == null)
+                {
+                    Console.WriteLine("Conta destino não encontrada!");
+                }
+                else if (destino.Numero == conta.Numero)
+                {
+                    Console.WriteLine("Não é possível transferir para a própria conta!");
+                }
+                else
+                {
+                    decimal valorTransferencia = EntradaHelper.LerDecimalPositivo($"Valor para transferir para {destino.Titular}: ");
+                    if (conta.Transferir(valorTransferencia, destino))
+                    {
+                        Console.WriteLine($"Transferência realizada! Novo saldo: {conta.Saldo:C}");
+                    }
+                    else
+                    {
+                        Console.WriteLine("Saldo insuficiente!");
+                    }
+                }
                 break;
 
             case 5:
+                conta.ExibirExtrato();
+                break;
+
+            case 6:
                 Console.WriteLine("Saindo da conta...");
                 return;
         }

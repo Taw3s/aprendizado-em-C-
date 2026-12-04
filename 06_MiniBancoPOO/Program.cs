@@ -6,8 +6,9 @@ while (true)
     Console.WriteLine("1 - Ver saldo");
     Console.WriteLine("2 - Depositar");
     Console.WriteLine("3 - Sacar");
-    Console.WriteLine("4 - Sair");
+    Console.WriteLine("4 - Ver extrato");
     Console.WriteLine("5 - Transferir para Ana");
+    Console.WriteLine("6 - Sair");
     Console.Write("Escolha uma opção: ");
 
     if (!int.TryParse(Console.ReadLine(), out int opcao))
@@ -54,14 +55,13 @@ while (true)
             decimal transferencia = LerValor("Quanto deseja transferir para Ana? ");
             if (conta.Transferir(transferencia, contaAna))
             {
-                Console.WriteLine($"Transferência realizada! Novo saldo: {conta.Saldo:C}");
+                Console.WriteLine($"Transferência realizada! Seu saldo: {conta.Saldo:C} | Saldo da {contaAna.Titular}: {contaAna.Saldo:C}");
             }
             else
             {
                 Console.WriteLine("Saldo insuficiente!");
             }
-            break;     
-            Console.WriteLine($"Transferência realizada! Seu saldo: {conta.Saldo:C} | Saldo da {contaAna.Titular}: {contaAna.Saldo:C}");  
+            break;
 
         default:
             Console.WriteLine("Opção inválida!");

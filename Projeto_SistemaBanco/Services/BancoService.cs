@@ -53,7 +53,7 @@ public class BancoService
         Console.WriteLine("\n=== LISTA DE CONTAS ===");
         foreach (var conta in _contas)
         {
-            Console.WriteLine($"Conta: {conta.Numero} - Titular: {conta.Titular} - Saldo: {conta.Saldo}");
+            Console.WriteLine($"Conta #{conta.Numero} - Titular: {conta.Titular}");
         }
     }
 }
