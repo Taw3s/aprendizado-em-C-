@@ -32,15 +32,38 @@ public static class Ex09
 
         // 1. Count (Ficção)
 
+        int qtdFiccao = filmes.Count(f => f.Genero == "Ficção");
+        Console.WriteLine($"Filmes de Ficção: {qtdFiccao}");
         // 2. Average (média geral)
+
+
+        double media = filmes.Average(f => f.Nota);
+        Console.WriteLine($"Média geral: {media:F2}");
 
         // 3. Where (Nota >= 8.5)
 
+        var melhores = filmes.Where(f => f.Nota >= 8.5);
+        foreach (var f in melhores)
+            Console.WriteLine($"- {f.Titulo} ({f.Nota})");
         // 4. FirstOrDefault (Ano > 2015)
 
+        var recente = filmes.FirstOrDefault(f => f.Ano > 2015);
+        if (recente != null)
+            Console.WriteLine($"1º após 2015: {recente.Titulo} ({recente.Ano})");
         // 5. OrderByDescending + Take(3)
 
+
+        var top3 = filmes.OrderByDescending(f => f.Nota).Take(3);
+        foreach (var f in top3)
+            Console.WriteLine($"TOP: {f.Titulo} - {f.Nota}");
         // 6. GroupBy (nota média por gênero)
+
+        var porGenero = filmes.GroupBy(f => f.Genero);
+        foreach (var grupo in porGenero)
+        {
+            Console.WriteLine($"{grupo.Key}: média {grupo.Average(f => f.Nota):F2}");
+        }
+
     }
 }
 

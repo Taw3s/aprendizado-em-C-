@@ -67,7 +67,7 @@ public static class Ex05
                         break;
                     }
 
-                    int contador = 0;
+                    int contador = 1;
                     foreach (var item in compras)
                     {
 
@@ -78,7 +78,6 @@ public static class Ex05
 
 
                 case 3:
-                    e 3:
                     if (compras.Count == 0)
                     {
                         Console.WriteLine("A lista está vazia!");
@@ -100,7 +99,7 @@ public static class Ex05
                 case 4:
                     Console.Write("Limpando!");
                     compras.Clear();
-
+                    break;
                 case 5:
                     return;
             }

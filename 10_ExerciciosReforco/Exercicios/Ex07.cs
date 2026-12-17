@@ -25,20 +25,48 @@ namespace ExerciciosReforco.Exercicios;
  */
 
 
-public static class Carro
+public class Carro
 {
     public static string Modelo { get; }
     public static int VelocidadeMaxima { get; }
     public static int VelocidadeAtual { get; private set; }
-    
-    public Carro(string Modelo , int VelocidadeMaxima, int VelocidadeAtual){
-        
+
+    public Carro(string modelo, int velocidadeMaxima)
+    {
+        Modelo = modelo;
+        VelocidadeMaxima = velocidadeMaxima;
+        VelocidadeAtual = 0;
+    }
+    public void Acelerar(int incremento)
+    {
+        if (incremento <= 0) return;
+
+        VelocidadeAtual += incremento;
+
+        if (VelocidadeAtual > VelocidadeMaxima)
+            VelocidadeAtual = VelocidadeMaxima;
+    }
+    public void Frear(int decremento)
+    {
+        if (decremento <= 0) return;
+        VelocidadeAtual -= decremento;
+        if (VelocidadeAtual < 0)
+            VelocidadeAtual = 0;
+    }
+
+    public void ExibirPainel()
+    {
+        Console.WriteLine($"{Modelo} , {VelocidadeAtual} / {VelocidadeMaxima}");
     }
 }
 public static class Ex07
 {
     public static void Executar()
     {
-        Console.WriteLine("Ex07 ainda não implementado!");
+        Carro civic = new Carro("Civic", 200);
+        civic.Acelerar(150); civic.ExibirPainel();
+        civic.Acelerar(100); civic.ExibirPainel();
+        civic.Acelerar(-50); civic.ExibirPainel();
+        civic.Frear(300); civic.ExibirPainel();
     }
 }

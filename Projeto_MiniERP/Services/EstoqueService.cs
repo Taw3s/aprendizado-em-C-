@@ -23,14 +23,7 @@ public class EstoqueService
         // Evita IDs duplicados caso produtos sejam removidos no futuro
         int novoId = _produtos.Any() ? _produtos.Max(p => p.Id) + 1 : 1;
 
-        var produto = new Produto
-        {
-            Id = novoId,
-            Nome = nome,
-            Categoria = categoria,
-            Preco = preco,
-            Estoque = estoqueInicial
-        };
+        var produto = new Produto(novoId, nome, categoria, preco, estoqueInicial);
 
         _produtos.Add(produto);
         Salvar();
@@ -57,7 +50,7 @@ public class EstoqueService
             return false;
         }
 
-        produto.Estoque += quantidade;
+        produto.ReporEstoque(quantidade);
         Salvar();
         return true;
     }
