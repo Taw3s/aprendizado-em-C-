@@ -480,3 +480,7 @@ $RECYCLE.BIN/
 
 # Vim temporary swap files
 *.swp
+
+# Projetos locais externos (fora do repositório de C#)
+episodio01/
+Projeto-Nyx/

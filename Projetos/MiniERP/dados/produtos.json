@@ -1,0 +1,16 @@
+[
+  {
+    "Id": 1,
+    "Nome": "Teclado Mec\u00E2nico",
+    "Categoria": "Perif\u00E9ricos",
+    "Preco": 350.00,
+    "Estoque": 8
+  },
+  {
+    "Id": 2,
+    "Nome": "Mouse Gamer",
+    "Categoria": "Perif\u00E9ricos",
+    "Preco": 180.00,
+    "Estoque": 3
+  }
+]

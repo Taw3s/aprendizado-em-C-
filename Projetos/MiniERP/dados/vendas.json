@@ -1,0 +1,26 @@
+[
+  {
+    "Id": 1,
+    "Data": "2026-12-17T09:50:00.3072211-03:00",
+    "Cliente": "Matheus",
+    "Itens": [
+      {
+        "ProdutoId": 1,
+        "NomeProduto": "Teclado Mec\u00E2nico",
+        "Categoria": "Perif\u00E9ricos",
+        "PrecoUnitario": 350.00,
+        "Quantidade": 2,
+        "Subtotal": 700.00
+      },
+      {
+        "ProdutoId": 2,
+        "NomeProduto": "Mouse Gamer",
+        "Categoria": "Perif\u00E9ricos",
+        "PrecoUnitario": 180.00,
+        "Quantidade": 1,
+        "Subtotal": 180.00
+      }
+    ],
+    "Total": 880.00
+  }
+]
